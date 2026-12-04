@@ -15,6 +15,7 @@ class BucketInfo {
     var moreInfo : String
     var thoughts : String
     var date : String
+    var photos : [Data] = []
     
     init(isDone : Bool, name : String, moreInfo : String, thoughts : String, date : String?) {
         self.isDone = isDone

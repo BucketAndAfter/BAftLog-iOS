@@ -28,7 +28,6 @@ final class BucketMoreViewConteroller : UIViewController {
         $0.semanticContentAttribute = .forceLeftToRight
     }
     
-    
     let nameT = UILabel().then {
         $0.textColor = .black
         $0.font = .systemFont(ofSize: 24, weight: .bold)
@@ -49,6 +48,7 @@ final class BucketMoreViewConteroller : UIViewController {
         $0.font = .systemFont(ofSize: 16, weight: .regular)
         $0.textColor = .black
     }
+    let photoStrip = PhotoStripView()
     let dateT = UILabel().then {
         $0.textColor = UIColor(named: "gray600")
         $0.font = .systemFont(ofSize: 16)
@@ -77,6 +77,9 @@ final class BucketMoreViewConteroller : UIViewController {
         
         setStack(top: nameT, bottom: moreT)
         setStack(top: thoughtL, bottom: thoughtT)
+        stackView.addArrangedSubview(photoStrip)
+        photoStrip.snp.makeConstraints { $0.height.equalTo(100) }
+        photoStrip.onSelectPhoto = { [weak self] index in self?.openPhoto(at: index) }
         stackView.addArrangedSubview(dateT)
         stackView.addArrangedSubview(buttonStack)
         
@@ -140,10 +143,20 @@ final class BucketMoreViewConteroller : UIViewController {
             thoughtL.isHidden = !data.isDone
             thoughtT.isHidden = !data.isDone
             thoughtT.text = data.thoughts
+            photoStrip.setImages(data.photos.compactMap(UIImage.init(data:)), allowsRemoval: false)
+            photoStrip.isHidden = !data.isDone || data.photos.isEmpty
             dateT.isHidden = !data.isDone
             dateT.text = data.isDone ? "달성일 \(data.date)" : ""
         } catch {
             print("버킷 목록 불러오기 실패..ㅜㅜ: \(error)")
         }
+    }
+
+    private func openPhoto(at index: Int) {
+        guard bucketInfo.indices.contains(i), bucketInfo[i].photos.indices.contains(index),
+              let image = UIImage(data: bucketInfo[i].photos[index]) else { return }
+        let viewer = PhotoViewerViewController(image: image)
+        viewer.modalPresentationStyle = .fullScreen
+        present(viewer, animated: true)
     }
 }
