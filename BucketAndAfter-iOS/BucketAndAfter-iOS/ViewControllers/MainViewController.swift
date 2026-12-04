@@ -26,6 +26,25 @@ class MainViewController: UIViewController {
         $0.font = .systemFont(ofSize: 30, weight: .bold)
         $0.textColor = UIColor(named: "main800")
     }
+    private let subtitleLabel = UILabel().then {
+        $0.text = "버킷리스트를 작성하고 달성 이후의 후기를 남겨보세요"
+        $0.font = .systemFont(ofSize: 14)
+        $0.textColor = UIColor(named: "gray600")
+        $0.numberOfLines = 0
+    }
+    private let emptyState = UIView().then {
+        $0.backgroundColor = UIColor(named: "main100")?.withAlphaComponent(0.3)
+        $0.layer.cornerRadius = 22
+        $0.layer.borderWidth = 1
+        $0.layer.borderColor = UIColor(named: "main300")?.withAlphaComponent(0.65).cgColor
+    }
+    private let emptyLabel = UILabel().then {
+        $0.text = "아직 버킷리스트가 없어요\n작은 꿈부터 하나씩 기록해보세요"
+        $0.font = .systemFont(ofSize: 16, weight: .semibold)
+        $0.textColor = UIColor(named: "main800")
+        $0.textAlignment = .center
+        $0.numberOfLines = 0
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -53,6 +72,10 @@ class MainViewController: UIViewController {
         view.addSubview(plusButton)
         
         scrollView.addSubview(stackView)
+        scrollView.addSubview(headingLabel)
+        scrollView.addSubview(subtitleLabel)
+        scrollView.addSubview(emptyState)
+        emptyState.addSubview(emptyLabel)
         
         scrollView.snp.makeConstraints {
             $0.top.equalTo(view.safeAreaLayoutGuide)
@@ -62,6 +85,23 @@ class MainViewController: UIViewController {
             $0.top.equalTo(subtitleLabel.snp.bottom).offset(22)
             $0.bottom.equalToSuperview().inset(24)
             $0.trailing.leading.equalTo(scrollView.frameLayoutGuide).inset(16)
+        }
+        headingLabel.snp.makeConstraints {
+            $0.top.equalTo(scrollView.contentLayoutGuide).offset(28)
+            $0.leading.trailing.equalTo(scrollView.frameLayoutGuide).inset(20)
+        }
+        subtitleLabel.snp.makeConstraints {
+            $0.top.equalTo(headingLabel.snp.bottom).offset(8)
+            $0.leading.trailing.equalTo(scrollView.frameLayoutGuide).inset(20)
+        }
+        emptyState.snp.makeConstraints {
+            $0.top.equalTo(subtitleLabel.snp.bottom).offset(22)
+            $0.leading.trailing.equalTo(scrollView.frameLayoutGuide).inset(20)
+            $0.height.equalTo(230)
+        }
+        emptyLabel.snp.makeConstraints {
+            $0.center.equalToSuperview()
+            $0.leading.trailing.equalToSuperview().inset(20)
         }
         plusButton.snp.makeConstraints {
             $0.height.equalTo(52)
@@ -74,6 +114,7 @@ class MainViewController: UIViewController {
         do {
             let descriptor = FetchDescriptor<BucketInfo>()
             bucketInfo = try context.fetch(descriptor)
+            emptyState.isHidden = !bucketInfo.isEmpty
             
             for (i, data) in bucketInfo.enumerated(){
                 let listCard = ListView(numberI: i + 1, titleT: data.name, isDone: data.isDone, date : data.date)

@@ -10,12 +10,16 @@ import SnapKit
 import Then
 final class ButtonView : UIView {
     let button = UIButton(type: .system).then {
-        $0.backgroundColor = UIColor(named: "main100")
-        $0.tintColor = UIColor(named: "main800")
-        $0.titleLabel?.font = .systemFont(ofSize: 16, weight: .medium)
-        $0.layer.cornerRadius = 5
-        var config = UIButton.Configuration.plain()
-        config.contentInsets = NSDirectionalEdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16)
+        var config = UIButton.Configuration.filled()
+        config.baseBackgroundColor = UIColor(named: "main800")
+        config.baseForegroundColor = .white
+        config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
+            var updated = attributes
+            updated.font = .systemFont(ofSize: 15, weight: .semibold)
+            return updated
+        }
+        config.cornerStyle = .capsule
+        config.contentInsets = NSDirectionalEdgeInsets(top: 13, leading: 20, bottom: 13, trailing: 20)
         $0.configuration = config
     }
     var buttonTapped : (()->())?
@@ -31,6 +35,9 @@ final class ButtonView : UIView {
         button.snp.makeConstraints {
             $0.edges.equalToSuperview()
         }
+    }
+    override func layoutSubviews() {
+        super.layoutSubviews()
     }
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")

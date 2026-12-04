@@ -10,12 +10,15 @@ import SnapKit
 import Then
 
 final class LongInputView : UIView {
+    var textDidChange: ((String) -> Void)?
     let textField = UITextView().then {
-        $0.textContainerInset = UIEdgeInsets(top: 19, left: 19, bottom: 19, right: 24)
+        $0.textContainerInset = UIEdgeInsets(top: 16, left: 16, bottom: 16, right: 16)
         $0.font = .systemFont(ofSize: 16, weight: .regular)
         $0.textColor = .black
         $0.backgroundColor = UIColor(named: "gray100")
-        $0.layer.cornerRadius = 5
+        $0.layer.borderWidth = 1
+        $0.layer.borderColor = UIColor(named: "gray300")?.cgColor
+        $0.layer.cornerRadius = 12
     }
     let placeholerLabel = UILabel().then {
         $0.font = .systemFont(ofSize: 16, weight: .regular)
@@ -40,16 +43,26 @@ final class LongInputView : UIView {
             $0.top.bottom.equalToSuperview()
         }
         placeholerLabel.snp.makeConstraints {
-            $0.leading.equalToSuperview().inset(24)
-            $0.top.equalTo(19)
+            $0.leading.equalToSuperview().inset(21)
+            $0.top.equalTo(16)
         }
     }
     func setText(text : String) {
         textField.text = text
+        placeholerLabel.isHidden = !text.isEmpty
     }
 }
 extension LongInputView : UITextViewDelegate {
+    func textViewDidBeginEditing(_ textView: UITextView) {
+        textView.layer.borderColor = UIColor(named: "main600")?.cgColor
+    }
+
+    func textViewDidEndEditing(_ textView: UITextView) {
+        textView.layer.borderColor = UIColor(named: "gray300")?.cgColor
+    }
+
     func textViewDidChange(_ textView: UITextView) {
         placeholerLabel.isHidden = !textView.text.isEmpty
+        textDidChange?(textView.text)
     }
 }
