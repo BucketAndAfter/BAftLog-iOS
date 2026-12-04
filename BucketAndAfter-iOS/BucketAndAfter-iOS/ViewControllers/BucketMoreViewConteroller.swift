@@ -118,16 +118,25 @@ final class BucketMoreViewConteroller : UIViewController {
             editVC.setupText(title: self.nameT.text!, more: self.moreT.text!, i: self.i)
         }
         deleteButton.buttonTapped = {
-            let item = self.bucketInfo[self.i]
-            self.context.delete(item)
-            
-            do {
-                try self.context.save()
-            } catch {
-                print("삭제 실패..ㅜㅜ \nerror : \(error)")
-            }
-            
-            self.navigationController?.popViewController(animated: true)
+            let alert = UIAlertController(
+                title: "버킷리스트 삭제",
+                message: "이 버킷리스트를 삭제할까요? 삭제한 버킷리스트는 복구할 수 없습니다.",
+                preferredStyle: .alert
+            )
+            alert.addAction(UIAlertAction(title: "취소", style: .cancel))
+            alert.addAction(UIAlertAction(title: "삭제", style: .destructive) { _ in
+                guard self.bucketInfo.indices.contains(self.i) else { return }
+                let item = self.bucketInfo[self.i]
+                self.context.delete(item)
+
+                do {
+                    try self.context.save()
+                    self.navigationController?.popViewController(animated: true)
+                } catch {
+                    print("삭제 실패")
+                }
+            })
+            self.present(alert, animated: true)
         }
     }
     func setText(i : Int) {
