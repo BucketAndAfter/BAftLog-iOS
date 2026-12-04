@@ -13,7 +13,6 @@ import SwiftData
 final class AddBucketViewController : UIViewController {
     let context = ModelContext(Container)
     
-    let navBar = NavigationBarView()
     
     let nameTextField : TitleInputView = TitleInputView()
     let moreTextField : LongInputView = LongInputView(placeholderT: "여기에 세부사항을 입력 해 주세요")
@@ -26,6 +25,8 @@ final class AddBucketViewController : UIViewController {
     }
     
     override func viewDidLoad() {
+        super.viewDidLoad()
+        NavigationAppearance.applyTitle(to: self)
         view.backgroundColor = .white
         
         setupLayout()
@@ -34,18 +35,14 @@ final class AddBucketViewController : UIViewController {
         }
     }  
     private func setupLayout() {
-        view.addSubview(navBar)
         view.addSubview(nameTextField)
         view.addSubview(moreTextField)
         view.addSubview(submitButton)
         view.addSubview(errorLabel)
         
-        navBar.snp.makeConstraints {
-            $0.top.leading.trailing.equalToSuperview()
-        }
         nameTextField.snp.makeConstraints {
             $0.leading.trailing.equalToSuperview()
-            $0.top.equalTo(navBar.snp.bottom).offset(16)
+            $0.top.equalTo(view.safeAreaLayoutGuide).offset(16)
         }
         moreTextField.snp.makeConstraints {
             $0.leading.trailing.equalToSuperview()

@@ -13,13 +13,14 @@ import SwiftData
 final class BucketEditViewController : UIViewController {
     let context = Container.mainContext
     var bucketInfo : [BucketInfo] = []
-    let navBar = NavigationBarView()
     let nameTextField : TitleInputView = TitleInputView()
     let moreTextField : LongInputView = LongInputView(placeholderT: "여기에 세부사항을 입력하세요.")
     let submitButton : ButtonView = ButtonView(text: "확인")
     var i = 0
     
     override func viewDidLoad() {
+        super.viewDidLoad()
+        NavigationAppearance.applyTitle(to: self)
         view.backgroundColor = .white
         setupLayout()
         

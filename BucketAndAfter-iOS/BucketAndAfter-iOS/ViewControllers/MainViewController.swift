@@ -14,25 +14,28 @@ class MainViewController: UIViewController {
     var bucketInfo : [BucketInfo] = []
     var context = Container.mainContext
     
-    let navBar = NavigationBarView()
     let scrollView = UIScrollView()
     let stackView = UIStackView().then {
         $0.axis = .vertical
         $0.spacing = 16
     }
-    let plusButton = UIButton().then {
-        $0.setImage(UIImage(systemName: "plus"), for: .normal)
-        $0.tintColor = UIColor(named: "main800")
-        $0.backgroundColor = UIColor(named: "main100")
-        $0.layer.cornerRadius = 24
-        $0.addTarget(self, action: #selector(plusButtonTapped), for: .touchUpInside)
+    let plusButton : ButtonView = ButtonView(text: "+")
+
+    private let headingLabel = UILabel().then {
+        $0.text = "나의 버킷리스트"
+        $0.font = .systemFont(ofSize: 30, weight: .bold)
+        $0.textColor = UIColor(named: "main800")
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        NavigationAppearance.applyTitle(to: self)
         view.backgroundColor = .white
         
         setupLayout()
+        plusButton.buttonTapped = {
+            self.navigationController?.pushViewController(AddBucketViewController(), animated: true)
+        }
     }
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
@@ -46,27 +49,25 @@ class MainViewController: UIViewController {
         }//stackView에 원래 추가 해 놨던 리스트카드 삭제
     }
     private func setupLayout() {
-        view.addSubview(navBar)
         view.addSubview(scrollView)
         view.addSubview(plusButton)
         
         scrollView.addSubview(stackView)
         
-        navBar.snp.makeConstraints {
-            $0.top.leading.trailing.equalToSuperview()
-        }
         scrollView.snp.makeConstraints {
-            $0.top.equalTo(navBar.snp.bottom)
+            $0.top.equalTo(view.safeAreaLayoutGuide)
             $0.leading.trailing.bottom.equalToSuperview()
         }
         stackView.snp.makeConstraints {
-            $0.top.bottom.equalToSuperview()
+            $0.top.equalTo(subtitleLabel.snp.bottom).offset(22)
+            $0.bottom.equalToSuperview().inset(24)
             $0.trailing.leading.equalTo(scrollView.frameLayoutGuide).inset(16)
         }
         plusButton.snp.makeConstraints {
-            $0.size.equalTo(48)
-            $0.trailing.equalToSuperview().inset(36)
-            $0.bottom.equalToSuperview().inset(58)
+            $0.height.equalTo(52)
+            $0.width.greaterThanOrEqualTo(52)
+            $0.trailing.equalTo(view.safeAreaLayoutGuide).inset(22)
+            $0.bottom.equalTo(view.safeAreaLayoutGuide).inset(22)
         }
     }
     private func makeListCard() {
@@ -86,9 +87,5 @@ class MainViewController: UIViewController {
         } catch {
             print("버킷 목록 불러오기 실패..ㅜㅜ: \(error)")
         }
-    }
-    @objc private func plusButtonTapped() {
-        print("생성버튼 탭")
-        self.navigationController?.pushViewController(AddBucketViewController(), animated: true)
     }
 }

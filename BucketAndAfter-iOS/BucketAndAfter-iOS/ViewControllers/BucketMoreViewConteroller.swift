@@ -28,7 +28,6 @@ final class BucketMoreViewConteroller : UIViewController {
         $0.semanticContentAttribute = .forceLeftToRight
     }
     
-    let navBar = NavigationBarView()
     
     let nameT = UILabel().then {
         $0.textColor = .black
@@ -61,6 +60,8 @@ final class BucketMoreViewConteroller : UIViewController {
     let space = UIView()
     
     override func viewDidLoad() {
+        super.viewDidLoad()
+        NavigationAppearance.applyTitle(to: self)
         view.backgroundColor = .white
         
         setButtonAction()
@@ -70,7 +71,6 @@ final class BucketMoreViewConteroller : UIViewController {
         setText(i: self.i)
     }
     private func setupLayout() {
-        view.addSubview(navBar)
         view.addSubview(scrollView)
         
         scrollView.addSubview(stackView)
@@ -84,12 +84,9 @@ final class BucketMoreViewConteroller : UIViewController {
             buttonStack.addArrangedSubview($0)
         }
         
-        navBar.snp.makeConstraints {
-            $0.leading.trailing.top.equalToSuperview()
-        }
         scrollView.snp.makeConstraints {
             $0.leading.trailing.bottom.equalToSuperview()
-            $0.top.equalTo(navBar.snp.bottom)
+            $0.top.equalTo(view.safeAreaLayoutGuide)
         }
         stackView.snp.makeConstraints {
             $0.top.bottom.equalTo(scrollView.contentLayoutGuide)
