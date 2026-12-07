@@ -66,6 +66,13 @@ final class AddBucketViewController : UIViewController {
             errorLabel.isHidden = false
         } else {
             let new = BucketInfo(isDone: false, name: nameTextField.textField.text!, moreInfo: moreTextField.textField.text!, thoughts: "", date: nil)
+            do {
+                let orderedItems = try BucketInfo.fetchInOrder(from: context)
+                new.orderIndex = (orderedItems.last?.orderIndex ?? -1) + 1
+            } catch {
+                print("버킷 순서 불러오기 실패: \(error)")
+                return
+            }
             context.insert(new)
             do {
                 try context.save()

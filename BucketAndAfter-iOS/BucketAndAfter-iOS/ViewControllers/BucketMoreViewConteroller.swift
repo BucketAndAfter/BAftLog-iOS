@@ -142,8 +142,8 @@ final class BucketMoreViewConteroller : UIViewController {
     func setText(i : Int) {
         self.i = i
         do {
-            let descriptor = FetchDescriptor<BucketInfo>()
-            bucketInfo = try context.fetch(descriptor)
+            bucketInfo = try BucketInfo.fetchInOrder(from: context)
+            guard bucketInfo.indices.contains(i) else { return }
             
             let data = bucketInfo[i]
             nameT.text = data.name

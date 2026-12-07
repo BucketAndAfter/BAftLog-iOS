@@ -112,8 +112,7 @@ class MainViewController: UIViewController {
     }
     private func makeListCard() {
         do {
-            let descriptor = FetchDescriptor<BucketInfo>()
-            bucketInfo = try context.fetch(descriptor)
+            bucketInfo = try BucketInfo.fetchInOrder(from: context)
             emptyState.isHidden = !bucketInfo.isEmpty
             
             for (i, data) in bucketInfo.enumerated(){

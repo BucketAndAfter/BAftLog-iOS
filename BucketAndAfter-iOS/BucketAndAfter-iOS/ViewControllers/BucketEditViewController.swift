@@ -34,8 +34,8 @@ final class BucketEditViewController : UIViewController {
                 moreTF.layer.borderWidth = 1
             } else {
                 do {
-                    let discriptor = FetchDescriptor<BucketInfo>()
-                    self.bucketInfo = try self.context.fetch(discriptor)
+                    self.bucketInfo = try BucketInfo.fetchInOrder(from: self.context)
+                    guard self.bucketInfo.indices.contains(self.i) else { return }
                     let item = self.bucketInfo[self.i]
                     
                     item.moreInfo = self.moreTextField.textField.text!
