@@ -19,6 +19,13 @@ enum NavigationAppearance {
     }
 
     static func applyTitle(to viewController: UIViewController) {
-        viewController.title = "B'Aft Log"
+        let logoImageView = UIImageView(image: UIImage(named: "NavigationLogo"))
+        logoImageView.contentMode = .scaleAspectFit
+        logoImageView.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            logoImageView.widthAnchor.constraint(equalToConstant: 96),
+            logoImageView.heightAnchor.constraint(equalToConstant: 30)
+        ])
+        viewController.navigationItem.titleView = logoImageView
     }
 }

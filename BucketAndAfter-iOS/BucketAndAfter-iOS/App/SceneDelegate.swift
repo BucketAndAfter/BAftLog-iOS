@@ -17,10 +17,21 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // This delegate does not imply the connecting scene or session are new (see application:configurationForConnectingSceneSession instead).
         guard let windowScene = (scene as? UIWindowScene) else { return }
         window = UIWindow(windowScene: windowScene)
+        let splashViewController = SplashViewController()
+        splashViewController.onCompletion = { [weak self] in
+            self?.showMainScreen()
+        }
+        window?.rootViewController = splashViewController
+        window?.makeKeyAndVisible()
+    }
+
+    private func showMainScreen() {
+        guard let window else { return }
         let navigationController = UINavigationController(rootViewController: MainViewController())
         NavigationAppearance.configure(navigationController)
-        window?.rootViewController = navigationController
-        window?.makeKeyAndVisible()
+        UIView.transition(with: window, duration: 0.25, options: .transitionCrossDissolve) {
+            window.rootViewController = navigationController
+        }
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {

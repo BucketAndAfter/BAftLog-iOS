@@ -13,7 +13,7 @@ final class ListView : UIView {
     var numberInt = 0
     
     let card = UIButton().then {
-        $0.layer.cornerRadius = 16
+        $0.layer.cornerRadius = 57/2
         $0.backgroundColor = UIColor(named: "gray100")
         $0.layer.borderWidth = 1
         $0.layer.borderColor = UIColor(named: "gray300")?.withAlphaComponent(0.5).cgColor
@@ -78,7 +78,7 @@ final class ListView : UIView {
         }
         title.snp.makeConstraints {
             $0.centerY.equalToSuperview()
-            $0.leading.equalTo(number.snp.trailing).offset(14)
+            $0.leading.equalTo(number.snp.trailing).offset(16)
             $0.trailing.lessThanOrEqualTo(dateLabel.snp.leading).offset(-4)
         }
         dateLabel.snp.makeConstraints {

@@ -143,7 +143,7 @@ final class WriteThoughtViewController : UIViewController, PHPickerViewControlle
             let data = bucketInfo[i]
             nameT.text = data.name
             moreT.text = data.moreInfo
-            thoughtTextField.textField.text = data.thoughts
+            thoughtTextField.setText(text: data.thoughts)
             selectedPhotos = data.photos
             renderPhotos()
         } catch {
