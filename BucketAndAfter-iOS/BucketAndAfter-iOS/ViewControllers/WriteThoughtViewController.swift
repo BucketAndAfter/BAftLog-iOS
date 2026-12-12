@@ -46,6 +46,7 @@ final class WriteThoughtViewController : UIViewController, PHPickerViewControlle
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        dismissKeyboardWhenTappingOutsideInput()
         NavigationAppearance.applyTitle(to: self)
         view.backgroundColor = .white
         setupLayout()
@@ -134,6 +135,7 @@ final class WriteThoughtViewController : UIViewController, PHPickerViewControlle
             $0.trailing.equalTo(scrollView.frameLayoutGuide).inset(16)
             $0.height.equalTo(84)
         }
+        renderPhotos()
     }
     func setupTexts(i : Int) {
         self.i = i
@@ -185,6 +187,21 @@ final class WriteThoughtViewController : UIViewController, PHPickerViewControlle
 
     private func renderPhotos() {
         photoStrip.setImages(selectedPhotos.compactMap(UIImage.init(data:)), allowsRemoval: true)
+        let hasPhotos = !selectedPhotos.isEmpty
+        photoStrip.isHidden = !hasPhotos
+        
+        guard photoStrip.superview != nil,
+              thoughtTextField.superview === photoStrip.superview else { return }
+        photoStrip.snp.updateConstraints {
+            $0.top.equalTo(thoughtTextField.snp.bottom).offset(hasPhotos ? 12 : 0)
+            $0.height.equalTo(hasPhotos ? 84 : 0)
+        }
+        errorLabel.snp.updateConstraints {
+            $0.top.equalTo(photoStrip.snp.bottom).offset(hasPhotos ? 12 : 0)
+        }
+        submitButton.snp.updateConstraints {
+            $0.top.equalTo(errorLabel.snp.bottom).offset(hasPhotos ? 12 : 16)
+        }
     }
 
     private func removePhoto(at index: Int) {

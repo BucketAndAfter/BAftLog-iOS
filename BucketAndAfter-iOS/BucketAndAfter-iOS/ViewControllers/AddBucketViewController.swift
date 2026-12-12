@@ -26,6 +26,7 @@ final class AddBucketViewController : UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        dismissKeyboardWhenTappingOutsideInput()
         NavigationAppearance.applyTitle(to: self)
         view.backgroundColor = .white
         

@@ -14,7 +14,7 @@ final class LongInputView : UIView {
     let textField = UITextView().then {
         $0.textContainerInset = UIEdgeInsets(top: 16, left: 16, bottom: 16, right: 16)
         $0.font = .systemFont(ofSize: 16, weight: .regular)
-        $0.textColor = .black
+        $0.textColor = UIColor(named: "gray600")
         $0.backgroundColor = UIColor(named: "gray100")
         $0.layer.borderWidth = 1
         $0.layer.borderColor = UIColor(named: "gray300")?.cgColor
@@ -22,7 +22,7 @@ final class LongInputView : UIView {
     }
     let placeholerLabel = UILabel().then {
         $0.font = .systemFont(ofSize: 16, weight: .regular)
-        $0.textColor = .placeholderText
+        $0.textColor = UIColor(named: "gray300")
     }
     init(placeholderT : String) {
         super.init(frame: .zero)

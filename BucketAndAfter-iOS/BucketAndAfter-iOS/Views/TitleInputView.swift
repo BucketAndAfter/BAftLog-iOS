@@ -16,7 +16,11 @@ final class TitleInputView : UIView {
         $0.rightViewMode = .always
         
         $0.placeholder = "여기에 버킷리스트 제목을 입력하세요."
-        $0.textColor = .black
+        $0.textColor = UIColor(named: "gray600")
+        $0.attributedPlaceholder = NSAttributedString(
+            string: "여기에 버킷리스트 제목을 입력하세요.",
+            attributes: [.foregroundColor: UIColor(named: "gray300")!]
+        )
         $0.layer.cornerRadius = 12
         $0.layer.borderWidth = 1
         $0.layer.borderColor = UIColor(named: "gray300")?.cgColor

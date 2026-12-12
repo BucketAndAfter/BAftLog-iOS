@@ -20,6 +20,7 @@ final class BucketEditViewController : UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        dismissKeyboardWhenTappingOutsideInput()
         NavigationAppearance.applyTitle(to: self)
         view.backgroundColor = .white
         setupLayout()

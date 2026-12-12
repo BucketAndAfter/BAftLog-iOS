@@ -28,8 +28,6 @@ class BucketInfo {
         self.date = date ?? "달성일 미기록"
     }
 
-    /// SwiftData does not guarantee fetch order unless it is explicitly sorted.
-    /// Normalize legacy duplicate indices once, then return a stable list order.
     static func fetchInOrder(from context: ModelContext) throws -> [BucketInfo] {
         let items = try context.fetch(FetchDescriptor<BucketInfo>())
         let ordered = items.sorted {

@@ -10,6 +10,7 @@ enum NavigationAppearance {
             .foregroundColor: UIColor(named: "main800") ?? .label,
             .font: UIFont.systemFont(ofSize: 17, weight: .semibold)
         ]
+        appearance.backgroundColor = .white
 
         navigationController.navigationBar.standardAppearance = appearance
         navigationController.navigationBar.scrollEdgeAppearance = appearance
